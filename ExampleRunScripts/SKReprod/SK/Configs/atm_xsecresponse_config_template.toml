@@ -1,0 +1,390 @@
+# Config for SAMPLENAME
+
+# Firstly, let's set up our non-systematics variables
+[settings]
+
+# File containing Kinematics
+mtuplefile="MTUPLENAME"
+# Tree storing kinematics
+mtupletree = "atm_minituple"
+
+# File containing Weights
+weightfile="WEIGHTNAME"
+# Spline file
+outputfile="OUTPUTNAME"
+
+is_atm=true
+atm_sample_num=SAMPLENUM
+
+# Binning Options
+[binning_opts]
+# What binning variables do we use?
+binvar1 = "genmom"
+binvar2  = "gencz"
+
+# Now we have a couple of extra settings 
+finebinning=true
+
+# Currently all binning for Etrue is located in a template ROOT file
+true_e_bins_template = "inputs/AtmXsecSplineBinningTemplate.root"
+
+#Erec
+erec_mev=true
+var1_bins = LEPMOMXSECBINSBASE
+
+# RecoCZ
+var2_bins = COSTHETARECOXSECBINSBASE
+
+[comparisons]
+plot_all=false # Do you want to plot everything (WOULD NOT RECOMMEND!)
+y_diff_limit=0.0001 # How far apart do we want our spline knots to be before deciding we have a difference?
+comparison_files = ["file1", "file2"] # File names
+comparison_labels = ["OA2023", "OA2024"] # How you want to record them in the TLegend
+
+
+# To add a new systematic
+# [systematics."WEIGHTNAME"]
+#    nominal_knot = <position of nominal knot (starts at 0)>
+#    interaction_modes  = <"ccqe", "mec", "pion", "ccmpi", "all">
+#    [OPTIONAL] output_name = "<What do you want the spline to be called in the output?>" (defaults to the weight name)
+[systematics]
+
+[systematics."MaCCQE"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "MaCCQEGraph"
+
+[systematics."SF_P1_2Shell_MeanF_Norm_O"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_P1_2Shell_MeanF_Norm_OGraph"
+
+[systematics."SF_P3_2Shell_MeanF_Norm_O"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_P3_2Shell_MeanF_Norm_OGraph"
+
+[systematics."SF_SShell_MeanF_Norm_O"]
+    nominal_knot = 2
+    interaction_modes = "ccqe"
+    output_name = "SF_SShell_MeanF_Norm_OGraph"
+
+[systematics."SF_SRC_Norm_O"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_SRC_Norm_OGraph"
+
+[systematics."SF_P1_2Shell_MeanF_PMissShape_O"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_P1_2Shell_MeanF_PMissShape_OGraph"
+
+[systematics."SF_P3_2Shell_MeanF_PMissShape_O"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_P3_2Shell_MeanF_PMissShape_OGraph"
+
+[systematics."SF_SShell_MeanF_PMissShape_O"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_SShell_MeanF_PMissShape_OGraph"
+
+#YSP: This has been renamed to be consistant with OA2024
+#[systematics."SF_PBTwkDial_Hybrid_O16_nu"]
+#    nominal_knot = 3
+#    interaction_modes = "ccqe"
+
+#[systematics."SF_PBTwkDial_Hybrid_O16_nubar"]
+#    nominal_knot = 3
+#    interaction_modes = "ccqe"
+
+[systematics."SF_PBTwkDial_NuclMom_O16_nu"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_PBTwkDial_NuclMom_O16_nuGraph"
+
+[systematics."SF_PBTwkDial_NuclMom_O16_nubar"]
+    nominal_knot = 3
+    interaction_modes = "ccqe"
+    output_name = "SF_PBTwkDial_NuclMom_O16_nubarGraph"
+
+#YSP: This is not used in OA2024
+#[systematics."SF_OptPotTwkDial_O16"]
+#    nominal_knot = 0
+#    interaction_modes = "ccqe"
+
+[systematics."MECTwkDial_2p2hEdep_lowEnu"]
+    nominal_knot = 1
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_2p2hEdep_lowEnuGraph"
+
+[systematics."MECTwkDial_2p2hEdep_highEnu"]
+    nominal_knot = 1
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_2p2hEdep_highEnuGraph"
+
+[systematics."MECTwkDial_2p2hEdep_lowEnubar"]
+    nominal_knot = 1
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_2p2hEdep_lowEnubarGraph"
+
+[systematics."MECTwkDial_2p2hEdep_highEnubar"]
+    nominal_knot = 1
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_2p2hEdep_highEnubarGraph"
+
+[systematics."MECTwkDial_PNNN_Shape"]
+    nominal_knot = 3
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_PNNN_ShapeGraph"
+
+[systematics."MECTwkDial_PDDWeight_O16_np"]
+    nominal_knot = 3
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_PDDWeight_O16_npGraph"
+
+[systematics."MECTwkDial_PDDWeight_O16_NN"]
+    nominal_knot = 3
+    interaction_modes = "mec"
+    output_name = "MECTwkDial_PDDWeight_O16_NNGraph"
+
+[systematics."CA5RES"]
+    nominal_knot = 3
+    interaction_modes = "pion"
+    output_name = "CA5RESGraph"
+
+[systematics."MaRES"]
+    nominal_knot = 3
+    interaction_modes = "pion"
+    output_name = "MaRESGraph"
+
+[systematics."BgSclLMCPiBarRES"]
+    nominal_knot = 3
+    interaction_modes = "pion"
+    output_name = "BgSclLMCPiBarRESGraph"
+
+[systematics."BgSclRES"]
+    nominal_knot = 3
+    interaction_modes = "pion"
+    output_name = "BgSclRESGraph"
+
+[systematics."RES_Eb_O_numu"]
+    nominal_knot = 0
+    interaction_modes = "pion"
+    output_name = "RES_Eb_O_numuGraph"
+
+[systematics."RES_Eb_O_numubar"]
+    nominal_knot = 0
+    interaction_modes = "pion"
+    output_name = "RES_Eb_O_numubarGraph"
+
+[systematics."MDLSPiEj"]
+    nominal_knot = 1
+    interaction_modes = "pion"
+    output_name = "MDLSPiEjGraph"
+
+[systematics."PionFSI_QELowMomProb"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "PionFSI_QELowMomProbGraph"
+
+[systematics."PionFSI_QEHighMomProb"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "PionFSI_QEHighMomProbGraph"
+
+[systematics."PionFSI_InelProb"]
+    nominal_knot = 1
+    interaction_modes = "all"
+    output_name = "PionFSI_InelProbGraph"
+
+[systematics."PionFSI_AbsProb"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "PionFSI_AbsProbGraph"
+
+[systematics."PionFSI_CExLowMomProb"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "PionFSI_CExLowMomProbGraph"
+
+[systematics."PionFSI_CExHighMomProb"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "PionFSI_CExHighMomProbGraph"
+
+#YSP: This has been replaced by new Nucleon FSI dials for OA2024
+#[systematics."TwkDial_FateNucleonFSI"]
+#    nominal_knot = 3
+#    interaction_modes = "all"
+
+[systematics."MultiPi_Multiplicity_TotXSec"]
+    nominal_knot = 3
+    interaction_modes = "ccmpi"
+    output_name = "MultiPi_Multiplicity_TotXSecGraph"
+
+[systematics."MultiPi_BY_Vector"]
+    nominal_knot = 2
+    interaction_modes = "ccmpi"
+    output_name = "MultiPi_BY_VectorGraph"
+
+[systematics."MultiPi_BY_Axial"]
+    nominal_knot = 2
+    interaction_modes = "ccmpi"
+    output_name = "MultiPi_BY_AxialGraph"
+
+[systematics."MultiPi_Multiplicity_Shape"]
+    nominal_knot = 0
+    interaction_modes = "ccmpi"
+    output_name = "MultiPi_Multiplicity_ShapeGraph"
+
+[systematics."DIS_BY_corr_on_off"]
+    nominal_knot = 3
+    interaction_modes = "ccdis"
+    output_name = "DIS_BY_corr_on_offGraph"
+
+#YSP: new OA2024 systematics
+[systematics."SF_PBTwkDial_NuclMom_piProd_O16"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "SF_PBTwkDial_NuclMom_piProd_O16Graph"
+
+[systematics."HFPW_toCRPAPWTwkDial_O_anu_0"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toCRPAPWTwkDial_O_anu_0Graph"
+
+[systematics."HFPW_toCRPAPWTwkDial_O_anu_1"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toCRPAPWTwkDial_O_anu_1Graph"
+
+[systematics."HFPW_toCRPAPWTwkDial_O_anu_2"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toCRPAPWTwkDial_O_anu_2Graph"
+
+
+[systematics."HFPW_toCRPAPWTwkDial_O_nu_0"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toCRPAPWTwkDial_O_nu_0Graph"
+
+[systematics."HFPW_toCRPAPWTwkDial_O_nu_1"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toCRPAPWTwkDial_O_nu_1Graph"
+
+[systematics."HFPW_toCRPAPWTwkDial_O_nu_2"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toCRPAPWTwkDial_O_nu_2Graph"
+
+[systematics."HFPW_toHFTwkDial_O_anu_0"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toHFTwkDial_O_anu_0Graph"
+
+[systematics."HFPW_toHFTwkDial_O_anu_1"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toHFTwkDial_O_anu_1Graph"
+
+[systematics."HFPW_toHFTwkDial_O_anu_2"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toHFTwkDial_O_anu_2Graph"
+
+[systematics."HFPW_toHFTwkDial_O_nu_0"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toHFTwkDial_O_nu_0Graph"
+
+[systematics."HFPW_toHFTwkDial_O_nu_1"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toHFTwkDial_O_nu_1Graph"
+
+[systematics."HFPW_toHFTwkDial_O_nu_2"]
+    nominal_knot = 0
+    interaction_modes = "ccqe"
+    output_name = "HFPW_toHFTwkDial_O_nu_2Graph"
+
+[systematics."SRCFrac_O"]
+    nominal_knot = 1
+    interaction_modes = "ccqe"
+    output_name = "SRCFrac_OGraph"
+
+[systematics."SF_SRC_PMissShape_O"]
+    nominal_knot = 2
+    interaction_modes = "ccqe"
+    output_name = "SF_SRC_PMissShape_OGraph"
+
+[systematics."NucleonFSI_Total"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "NucleonFSI_TotalGraph"
+
+[systematics."NucleonFSI_Single"]
+    nominal_knot = 3
+    interaction_modes = "all"
+    output_name = "NucleonFSI_SingleGraph"
+
+[systematics."DIS_BY_corr_on_off_NC"]
+    nominal_knot = 0
+    interaction_modes = "ncoth"
+    output_name = "DIS_BY_corr_on_off_NCGraph"
+
+[systematics."MultiPi_BY_corr_on_off_NC"]
+    nominal_knot = 0
+    interaction_modes = "ncoth"
+    output_name = "MultiPi_BY_corr_on_off_NCGraph"
+
+#YSP: SI/PN systematics
+[systematics."PionNuclXSec_FEFQE"]
+    nominal_knot = 0
+    interaction_modes = "all"
+    output_name = "PionNuclXSec_FEFQEGraph"
+
+[systematics."PionNuclXSec_FEFABS"]
+    nominal_knot = 0
+    interaction_modes = "all"
+    output_name = "PionNuclXSec_FEFABSGraph"
+
+[systematics."PionNuclXSec_FEFCX"]
+    nominal_knot = 0
+    interaction_modes = "all"
+    output_name = "PionNuclXSec_FEFCXGraph"
+
+[systematics."PionNuclXSec_FEFINEL"]
+    nominal_knot = 0
+    interaction_modes = "all"
+    output_name = "PionNuclXSec_FEFINELGraph"
+
+[systematics."PionNuclXSec_FEFQEH"]
+    nominal_knot = 0
+    interaction_modes = "all"
+    output_name = "PionNuclXSec_FEFQEHGraph"
+
+[systematics."PhotoNuclear"]
+    nominal_knot = 1
+    interaction_modes = "all"
+    output_name = "PhotoNuclearGraph"
+
+#=============
+
+# [systematics."MultiPi_BY_corr_on_off"]
+#     nominal_knot = 3
+#     interaction_modes = "ccmpi"
+
+# [systematics."QETwk_HighQ2Weight_1"]
+#     nominal_knot = 3
+#     interaction_modes = "ccqe"
+
+# [systematics."QETwk_HighQ2Weight_2"]
+#     nominal_knot = 3
+#     interaction_modes = "ccqe"
+
+# [systematics."QETwk_HighQ2Weight_3"]
+#     nominal_knot = 3
+#     interaction_modes = "ccqe"
