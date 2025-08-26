@@ -2,11 +2,11 @@ export OAGEN_DIR=OAGenWeightsApps
 
 git clone git@github.com:t2k-software/OAGenWeightsApps ${OAGEN_DIR}
 cd ${OAGEN_DIR}
-git checkout cd00a6c562844e2f926947c0bfc037a15d26433f #SKReprodOA2020_AtmosphericJointFit
+git checkout tags/24.12
 
 mkdir build; cd build;
-cmake ../ -DUSE_SK=ON
+cmake ../
 make
 make install
 
-source ./Linux/setup.sh
+source ./Linux/bin/setup.OAGen.sh
