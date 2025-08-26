@@ -159,7 +159,7 @@ for i in range(nSamples):
         CPString = "cp "+OriginalFileName+" "+newFileName
         os.system(CPString)
 
-        outputFileName = "output/XSecSpline"+str(Sample)+"_"+str(j)+".root"
+        outputFileName = "output/XSecSpline_Sample"+str(Sample)+"_Channel"+str(j)+".root"
         weightFileName = "weights/Weight"+str(Sample)+"_"+str(j)+".root"
         mtupleFileName = "mtuples/sk4_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+".root"
 
