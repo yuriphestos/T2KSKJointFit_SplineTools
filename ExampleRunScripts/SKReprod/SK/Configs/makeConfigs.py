@@ -72,8 +72,7 @@ WhichDetObj    = [4     ,4     ,4     ,4     ,4     ,4     ,4     ,4     ,4     
 SKLIKELIHOODID = [-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1    ,-1     ,-1     ,-1     ,-1     ,-1     ]
 IsFiTQun       = ["true","true","true","true","true","true","true","true","true","true","true","true","true","true","false","false","false","false","false"]
 
-# sampleNames = ["SubGeV-elike-0dcy","SubGeV-elike-1dcy","SubGeV-SingleRing-pi0like","SubGeV-mulike-0dcy","SubGeV-mulike-1dcy","SubGeV-mulike-2dcy","SubGeV-pi0like","MultiGeV-elike-nue","MultiGeV-elike-nuebar","MultiGeV-mulike","MultiRing-elike-nue","MultiRing-elike-nuebar","MultiRing-mulike","MultiRingOther-1","PCStop","PCThru","UpStop-mu","UpThruNonShower-mu","UpThruShower-mu"]
-sampleNames = ["SubGeV-elike-0dcy"]
+sampleNames = ["SubGeV-elike-0dcy","SubGeV-elike-1dcy","SubGeV-SingleRing-pi0like","SubGeV-mulike-0dcy","SubGeV-mulike-1dcy","SubGeV-mulike-2dcy","SubGeV-pi0like","MultiGeV-elike-nue","MultiGeV-elike-nuebar","MultiGeV-mulike","MultiRing-elike-nue","MultiRing-elike-nuebar","MultiRing-mulike","MultiRingOther-1","PCStop","PCThru","UpStop-mu","UpThruNonShower-mu","UpThruShower-mu"]
 
 sampleBinning = [[lepmom_subGev,costheta_10],     #SubGeV_elike_0dcy
                  [lepmom_subGev,costheta_1],      #SubGeV_elike_1dcy
@@ -159,9 +158,9 @@ for i in range(nSamples):
         CPString = "cp "+OriginalFileName+" "+newFileName
         os.system(CPString)
 
-        outputFileName = "output/XSecSpline_Sample"+str(Sample)+"_Channel"+str(j)+".root"
-        weightFileName = "weights/Weight"+str(Sample)+"_"+str(j)+".root"
-        mtupleFileName = "mtuples/sk4_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+".root"
+        outputFileName = "output/sk5_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+"_XsecResponse_Splines.root"
+        weightFileName = "weights/sk5_Weight"+str(Sample)+"_"+str(j)+".root"
+        mtupleFileName = "mtuples/sk5_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+".root"
 
         replaceText(newFileName,"SAMPLENUM",str(Sample))
         replaceText(newFileName,"SAMPLENAME",sampleNames[i])
