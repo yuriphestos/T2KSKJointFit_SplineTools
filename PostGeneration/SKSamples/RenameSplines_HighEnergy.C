@@ -9,30 +9,36 @@ void RenameSplines_HighEnergy() {
   int nChannels = 12;
 
   std::vector<TString> OriginalSystNames;
-  OriginalSystNames.push_back("mecpdd");
-  OriginalSystNames.push_back("ca5");
-  OriginalSystNames.push_back("manff");
-  OriginalSystNames.push_back("bgscl");
-  OriginalSystNames.push_back("FSIINELLO");
-  OriginalSystNames.push_back("FSIINELHI");
-  OriginalSystNames.push_back("FSIPIPROD");
-  OriginalSystNames.push_back("FSIPIABS");
-  OriginalSystNames.push_back("FSICEXLO");
+  OriginalSystNames.push_back("MECTwkDial_PDDWeight_O16_npGraph");
+  OriginalSystNames.push_back("MECTwkDial_PDDWeight_O16_NNGraph");
+  OriginalSystNames.push_back("CA5RESGraph");
+  OriginalSystNames.push_back("MaRESGraph");
+  OriginalSystNames.push_back("BgSclRESGraph");
+  OriginalSystNames.push_back("PionFSI_QELowMomProbGraph");
+  OriginalSystNames.push_back("PionFSI_QEHighMomProbGraph");
+  OriginalSystNames.push_back("PionFSI_InelProbGraph");
+  OriginalSystNames.push_back("PionFSI_AbsProbGraph");
+  OriginalSystNames.push_back("PionFSI_CExLowMomProbGraph");
+  OriginalSystNames.push_back("PionFSI_CExHighMomProbGraph");
 
   std::vector<TString> NewSystNames;
-  NewSystNames.push_back("mecpddHighEnergy");
-  NewSystNames.push_back("ca5HighEnergy");
-  NewSystNames.push_back("manffHighEnergy");
-  NewSystNames.push_back("bgsclHighEnergy");
-  NewSystNames.push_back("FSIINELLOHighEnergy");
-  NewSystNames.push_back("FSIINELHIHighEnergy");
-  NewSystNames.push_back("FSIPIPRODHighEnergy");
-  NewSystNames.push_back("FSIPIABSHighEnergy");
-  NewSystNames.push_back("FSICEXLOHighEnergy");
+  NewSystNames.push_back("MECTwkDial_PDDWeight_O16_npGraphHighEnergy");
+  NewSystNames.push_back("MECTwkDial_PDDWeight_O16_NNGraphHighEnergy");
+  NewSystNames.push_back("CA5RESGraphHighEnergy");
+  NewSystNames.push_back("MaRESGraphHighEnergy");
+  NewSystNames.push_back("BgSclRESGraphHighEnergy");
+  NewSystNames.push_back("PionFSI_QELowMomProbGraphHighEnergy");
+  NewSystNames.push_back("PionFSI_QEHighMomProbGraphHighEnergy");
+  NewSystNames.push_back("PionFSI_InelProbGraphHighEnergy");
+  NewSystNames.push_back("PionFSI_AbsProbGraphHighEnergy");
+  NewSystNames.push_back("PionFSI_CExLowMomProbGraphHighEnergy");
+  NewSystNames.push_back("PionFSI_CExHighMomProbGraphHighEnergy");
 
-  for (int iPDF=StartPDFIndex;iPDF<EndPDFIndex;iPDF++) {
-    for (int iChannel=1;iChannel<nChannels+1;iChannel++) {
-      std::string OriginalFileName = std::string("sk4_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample")+Form("%i",iPDF)+"_Channel"+Form("%i",iChannel)+"_XsecResponse_Splines.root";
+  for (int iPDF=18;iPDF<18+1;iPDF++) {
+    for (int iChannel=2;iChannel<2+1;iChannel++) {
+  // for (int iPDF=StartPDFIndex;iPDF<EndPDFIndex;iPDF++) {
+  //   for (int iChannel=1;iChannel<nChannels+1;iChannel++) {
+      std::string OriginalFileName = std::string("sk5_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample")+Form("%i",iPDF)+"_Channel"+Form("%i",iChannel)+"_XsecResponse_Splines.root";
 
       std::string NewFileName = OriginalFileName.substr(0, OriginalFileName.find(".root"));
       NewFileName += "_Renamed.root";
@@ -95,6 +101,7 @@ bool RenameSpline(std::string OriginalFileName, std::string NewFileName, std::ve
       Spline->SetName(NewName);
       Spline->SetTitle(NewName);
       Spline->Write();
+      delete Spline;
     } else {
       std::cout << "Not found - " << Key->GetClassName() << std::endl;
       return false;

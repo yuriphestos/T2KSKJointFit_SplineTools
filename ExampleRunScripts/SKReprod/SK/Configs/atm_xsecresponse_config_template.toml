@@ -332,15 +332,15 @@ comparison_labels = ["OA2023", "OA2024"] # How you want to record them in the TL
 
 [systematics."DIS_BY_corr_on_off_NC"]
     nominal_knot = 0
-    interaction_modes = "ncoth"
+    interaction_modes = "ncdis"
     output_name = "DIS_BY_corr_on_off_NCGraph"
 
 [systematics."MultiPi_BY_corr_on_off_NC"]
     nominal_knot = 0
-    interaction_modes = "ncoth"
+    interaction_modes = "ncmpi"
     output_name = "MultiPi_BY_corr_on_off_NCGraph"
 
-# YSP: SI/PN systematics
+#YSP: SI/PN systematics
 [systematics."PionNuclXSec_FEFQE"]
     nominal_knot = 0
     interaction_modes = "all"
