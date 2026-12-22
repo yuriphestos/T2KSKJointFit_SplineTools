@@ -122,6 +122,8 @@ This script is run by 'python HaddSplines_Repo_Additional_SK.py'
 
 This script should be copied into 'HaddedSplines' directory and ran with 'root -b RenameSplines_HighEnergy.C'
 
+The period is an argument: 'root -b -q RenameSplines_HighEnergy.C' takes the sk4 files and root -b -q 'RenameSplines_HighEnergy.C("sk5")' the sk5 files. A sample or channel without a file only prints 'Original File not Found!'. Splines that carry the new name already are left as they are, so a second run changes nothing.
+
 ** T2KSamples **
 
 The file directory in PostGeneration/T2KSamples should be the same as that in the PostGeneration/SKSamples:

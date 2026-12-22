@@ -1,5 +1,9 @@
 import os
 import numpy as np
+import sys
+
+# Period: "sk4" or "sk5". Usage: python makeConfigs.py sk5. It is the prefix of the MTuple, weight and output file names
+period = sys.argv[1] if len(sys.argv) > 1 else "sk4"
 
 def listToString(l):
     string = "["
@@ -158,9 +162,9 @@ for i in range(nSamples):
         CPString = "cp "+OriginalFileName+" "+newFileName
         os.system(CPString)
 
-        outputFileName = "output/sk5_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+"_XsecResponse_Splines.root"
-        weightFileName = "weights/sk5_Weight"+str(Sample)+"_"+str(j)+".root"
-        mtupleFileName = "mtuples/sk5_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+".root"
+        outputFileName = "output/"+period+"_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+"_XsecResponse_Splines.root"
+        weightFileName = "weights/"+period+"_Weight"+str(Sample)+"_"+str(j)+".root"
+        mtupleFileName = "mtuples/"+period+"_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample"+str(Sample)+"_Channel"+str(j)+".root"
 
         replaceText(newFileName,"SAMPLENUM",str(Sample))
         replaceText(newFileName,"SAMPLENAME",sampleNames[i])

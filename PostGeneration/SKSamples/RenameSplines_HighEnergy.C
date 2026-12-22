@@ -2,7 +2,7 @@
 
 bool RenameSpline(std::string OriginalFileName, std::string NewFileName, std::vector<TString> OriginalSystNames, std::vector<TString> NewSystNames);
 
-void RenameSplines_HighEnergy() {
+void RenameSplines_HighEnergy(std::string Period = "sk4") {
   int StartPDFIndex = 8;
   int EndPDFIndex = 20;
 
@@ -34,11 +34,9 @@ void RenameSplines_HighEnergy() {
   NewSystNames.push_back("PionFSI_CExLowMomProbGraphHighEnergy");
   NewSystNames.push_back("PionFSI_CExHighMomProbGraphHighEnergy");
 
-  for (int iPDF=18;iPDF<18+1;iPDF++) {
-    for (int iChannel=2;iChannel<2+1;iChannel++) {
-  // for (int iPDF=StartPDFIndex;iPDF<EndPDFIndex;iPDF++) {
-  //   for (int iChannel=1;iChannel<nChannels+1;iChannel++) {
-      std::string OriginalFileName = std::string("sk5_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample")+Form("%i",iPDF)+"_Channel"+Form("%i",iChannel)+"_XsecResponse_Splines.root";
+  for (int iPDF=StartPDFIndex;iPDF<EndPDFIndex;iPDF++) {
+    for (int iChannel=1;iChannel<nChannels+1;iChannel++) {
+      std::string OriginalFileName = Period+std::string("_fcmc_tau_pcmc_ummc_fQv4r0_sf_minituple_500yr_Sample")+Form("%i",iPDF)+"_Channel"+Form("%i",iChannel)+"_XsecResponse_Splines.root";
 
       std::string NewFileName = OriginalFileName.substr(0, OriginalFileName.find(".root"));
       NewFileName += "_Renamed.root";
@@ -83,7 +81,7 @@ bool RenameSpline(std::string OriginalFileName, std::string NewFileName, std::ve
 
     TString NewName = Key->GetName();
     for (int iSyst=0;iSyst<OriginalSystNames.size();iSyst++) {
-      NewName.ReplaceAll(OriginalSystNames[iSyst],NewSystNames[iSyst]);
+      if (!NewName.Contains(NewSystNames[iSyst])) NewName.ReplaceAll(OriginalSystNames[iSyst],NewSystNames[iSyst]);
     }
 
     if (strcmp(Key->GetClassName(),"TH3F")==0) {
@@ -103,8 +101,7 @@ bool RenameSpline(std::string OriginalFileName, std::string NewFileName, std::ve
       Spline->Write();
       delete Spline;
     } else {
-      std::cout << "Not found - " << Key->GetClassName() << std::endl;
-      return false;
+            std::cout << "Not copied - " << Key->GetClassName() << " " << Key->GetName() << std::endl;
     }
   }
 
